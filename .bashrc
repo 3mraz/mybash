@@ -24,6 +24,7 @@ fi
 # EXPORTS
 #######################################################
 
+
 # Disable the bell
 if [[ $iatest -gt 0 ]]; then bind "set bell-style visible"; fi
 
@@ -59,17 +60,23 @@ alias spico='sedit'
 alias nano='edit'
 alias snano='sedit'
 alias vim='nvim'
+alias activate='source venv/bin/activate'
+alias runserver='python3 manage.py runserver'
+alias tests='python3 manage.py test'
+alias migrate='python3 manage.py migrate'
+alias makemigrations='python3 manage.py makemigrations'
+alias update="sudo apt update && sudo apt upgrade -y"
 
 # Replace batcat with cat on Fedora as batcat is not available as a RPM in any form
-if command -v lsb_release >/dev/null; then
-	DISTRIBUTION=$(lsb_release -si)
-
-	if [ "$DISTRIBUTION" = "Fedora" ] || [ "$DISTRIBUTION" = "Arch" ]; then
-		alias cat='bat'
-	else
-		alias cat='batcat'
-	fi
-fi
+# if command -v lsb_release >/dev/null; then
+# 	DISTRIBUTION=$(lsb_release -si)
+#
+# 	if [ "$DISTRIBUTION" = "Fedora" ] || [ "$DISTRIBUTION" = "Arch" ]; then
+# 		alias cat='bat'
+# 	else
+# 		alias cat='batcat'
+# 	fi
+# fi
 
 # To have colors for ls and all grep commands such as grep, egrep and zgrep
 export CLICOLOR=1
@@ -124,16 +131,15 @@ alias da='date "+%Y-%m-%d %A %T %Z"'
 # Alias's to modified commands
 alias cp='cp -i'
 alias mv='mv -i'
-alias rm='trash -v'
 alias mkdir='mkdir -p'
 alias ps='ps auxf'
 alias ping='ping -c 10'
 alias less='less -R'
-alias cls='clear'
+alias c='clear'
 alias apt-get='sudo apt-get'
 alias multitail='multitail --no-repeat -c'
 alias freshclam='sudo freshclam'
-alias vi='nvim'
+# alias vi='nvim'
 alias svi='sudo vi'
 alias vis='nvim "+set si"'
 
@@ -153,7 +159,7 @@ alias rmd='/bin/rm  --recursive --force --verbose '
 
 # Alias's for multiple directory listing commands
 alias la='ls -Alh'                # show hidden files
-alias ls='ls -aFh --color=always' # add colors and file type extensions
+alias ls='ls -h --color=always' # add colors and file type extensions
 alias lx='ls -lXBh'               # sort by extension
 alias lk='ls -lSrh'               # sort by size
 alias lc='ls -lcrh'               # sort by change time
@@ -252,6 +258,7 @@ extract() {
 		fi
 	done
 }
+
 
 # Searches for text in all files in the current folder
 ftext() {
@@ -556,8 +563,22 @@ lazyg() {
 alias hug="hugo server -F --bind=10.0.0.97 --baseURL=http://10.0.0.97"
 bind '"\C-f":"zi\n"'
 
-export PATH=$PATH:"$HOME/.local/bin:$HOME/.cargo/bin:/var/lib/flatpak/exports/bin:/.local/share/flatpak/exports/bin"
+export GOPATH="$HOME/go/bin/"
+export PATH=$PATH:"$HOME/.local/bin:$HOME/.cargo/bin:/var/lib/flatpak/exports/bin:/.local/share/flatpak/exports/bin:$GOPATH"
 
 # Install Starship - curl -sS https://starship.rs/install.sh | sh
 eval "$(starship init bash)"
 eval "$(zoxide init bash)"
+. "$HOME/.cargo/env"
+
+# pnpm
+export PNPM_HOME="/home/amr/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
